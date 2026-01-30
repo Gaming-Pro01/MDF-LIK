@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="main-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDF LIK | Wood Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --gold: #FFD700; --dark: #0a0a0a; --card: #151515; --white: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--dark); color: var(--white); }
+
+        /* Header & Lang */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: #000; border-bottom: 1px solid var(--gold); position: sticky; top: 0; z-index: 1000; }
+        .lang-switcher { display: flex; gap: 5px; }
+        .lang-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 3px 8px; cursor: pointer; border-radius: 5px; font-size: 0.8rem; }
+        .lang-btn.active { background: var(--gold); color: #000; }
+
+        /* Branding Section */
+        .branding { text-align: center; padding: 50px 20px; }
+        .branding h1 { font-size: 3rem; color: var(--gold); font-weight: 900; }
+
+        /* Vertical Gallery Layout */
+        .gallery-grid { display: flex; flex-direction: column; gap: 30px; padding: 0 5% 40px; max-width: 550px; margin: 0 auto; }
+        .image-card { background: var(--card); border-radius: 15px; overflow: hidden; border: 1px solid #222; }
+        .img-wrap { width: 100%; height: 500px; background: #222; overflow: hidden; }
+        .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .image-card h3 { padding: 15px; font-size: 1.1rem; text-align: center; color: var(--gold); }
+
+        /* Contact Buttons */
+        .contact-container { padding: 30px 5%; background: #111; text-align: center; border-top: 1px solid #222; }
+        .contact-buttons { display: flex; flex-direction: column; gap: 12px; max-width: 400px; margin: 20px auto; }
+        .social-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; color: #fff; transition: 0.3s; }
+        .whatsapp { background: #25D366; }
+        .instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .email { background: #ea4335; }
+        .social-btn:hover { transform: scale(1.02); opacity: 0.9; }
+
+        footer { text-align: center; padding: 20px; color: #555; font-size: 0.8rem; }
+
+        @media (max-width: 500px) {
+            .img-wrap { height: 450px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" style="color: var(--gold); font-weight: 900;">MDF LIK</div>
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="changeLang('ar')">AR</button>
+            <button class="lang-btn" onclick="changeLang('en')">EN</button>
+            <button class="lang-btn" onclick="changeLang('fr')">FR</button>
+        </div>
+    </nav>
+
+    <section class="branding">
+        <h1>MDF LIK</h1>
+    </section>
+
+    <div class="gallery-grid">
+        <div class="image-card">
+            <div class="img-wrap"><img src="images.jpeg" alt="TV Unit"></div>
+            <h3 class="txt-tv">ديكورات التلفاز</h3>
+        </div>
+
+        <div class="image-card">
+            <div class="img-wrap"><img src="15179.jpg" alt="Modern Kitchen"></div>
+            <h3 class="txt-kitchen">مطابخ عصرية</h3>
+        </div>
+
+        <div class="image-card">
+            <div class="img-wrap"><img src="image-1-2.jpg" alt="Closet"></div>
+            <h3 class="txt-closet">مخزن ملابس</h3>
+        </div>
+
+        <div class="image-card">
+            <div class="img-wrap"><img src="m-1.jpg" alt="Office Shelves"></div>
+            <h3 class="txt-books">رفوف و خزانة كتب</h3>
+        </div>
+    </div>
+
+    <section class="contact-container">
+        <h2 id="txt-contact-title">تواصل معنا</h2>
+        <div class="contact-buttons">
+            <a href="https://wa.me/212722982522" class="social-btn whatsapp">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="https://www.instagram.com/abde.oudka?igsh=Nmh2ZTNhdjNudzYy" target="_blank" class="social-btn instagram">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="mailto:bdalrhmnwdka@gmail.com" class="social-btn email">
+                <i class="fas fa-envelope"></i> Email
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 MDF LIK - All Rights Reserved</p>
+    </footer>
+
+    <script>
+        const translations = {
+            ar: { dir: "rtl", kitchen: "مطابخ عصرية", tv: "ديكورات التلفاز", closet: "مخزن ملابس", books: "رفوف و خزانة كتب", ct: "تواصل معنا" },
+            en: { dir: "ltr", kitchen: "Modern Kitchens", tv: "TV Units", closet: "Wardrobes", books: "Bookshelves", ct: "Contact Us" },
+            fr: { dir: "ltr", kitchen: "Cuisines Modernes", tv: "Unités TV", closet: "Dressings", books: "Bibliothèques", ct: "Contactez-nous" }
+        };
+
+        function changeLang(lang) {
+            const t = translations[lang];
+            document.getElementById('main-html').dir = t.dir;
+            document.querySelector('.txt-kitchen').innerText = t.kitchen;
+            document.querySelector('.txt-tv').innerText = t.tv;
+            document.querySelector('.txt-closet').innerText = t.closet;
+            document.querySelector('.txt-books').innerText = t.books;
+            document.getElementById('txt-contact-title').innerText = t.ct;
+
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                b.classList.remove('active');
+                if(b.innerText.toLowerCase() === lang) b.classList.add('active');
+            });
+        }
+    </script>
+</body>
+</html>
